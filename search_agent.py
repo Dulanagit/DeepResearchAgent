@@ -31,7 +31,7 @@ If the search tool returns an `error`, empty `results`, or snippets that do not 
 - In `summary`, state briefly that sufficient verified information could not be retrieved from the web.
 """
 
-GPT_LUNA_MODEL='gpt-6-luna'
+GPT_TERA_MODEL='gpt-6.1-terra'
 
 tavilyApi = os.getenv("TAVILY_API_KEY")
 
@@ -105,13 +105,10 @@ model_settings = ModelSettings(tool_choice="required")
 search_agent = Agent(
     name="search_agent",
     instructions=INSTRUCTIONS,
-    model=GPT_LUNA_MODEL,
+    model=GPT_TERA_MODEL,
     tools=TOOLS,
     output_type=SearchResultSummary,
     model_settings=model_settings
 )
 
-result = asyncio.run(Runner.run(search_agent, input="how a rainbow is formed?", max_turns=3))
-
-print(result.final_output)
-
+  
